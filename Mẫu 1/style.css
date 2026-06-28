@@ -1,0 +1,171 @@
+:root {
+    --primary-color: #b78a76; /* Rose Gold */
+    --bg-color: #faf8f5;
+    --text-dark: #333;
+    --text-light: #fff;
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ================= LOADER MỞ MÀN ================= */
+#loader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100vh;
+    background: var(--bg-color);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-out, visibility 1s ease-out;
+}
+
+.heart-loader {
+    width: 50px; height: 50px;
+    background: var(--primary-color);
+    position: relative;
+    transform: rotate(45deg);
+    animation: pulse 1.2s infinite;
+    margin-bottom: 30px;
+}
+.heart-loader::before, .heart-loader::after {
+    content: ""; position: absolute; width: 50px; height: 50px;
+    background: var(--primary-color); border-radius: 50%;
+}
+.heart-loader::before { top: -25px; left: 0; }
+.heart-loader::after { top: 0; left: -25px; }
+
+@keyframes pulse {
+    0% { transform: rotate(45deg) scale(0.8); }
+    50% { transform: rotate(45deg) scale(1.1); }
+    100% { transform: rotate(45deg) scale(0.8); }
+}
+
+#loader p {
+    font-family: var(--font-title);
+    font-style: italic;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--text-light);
+    background-attachment: fixed; /* Parallax effect */
+}
+
+.hero-content {
+    transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1.5s ease;
+}
+.hero-content.hidden-on-load {
+    opacity: 0;
+    transform: translateY(50px);
+}
+.hero-content h4 { font-size: 1.2rem; letter-spacing: 5px; margin-bottom: 20px; text-transform: uppercase; }
+.hero-content h1 { font-family: var(--font-title); font-size: 5rem; font-style: italic; margin-bottom: 20px; }
+.hero-content p { font-size: 1.5rem; letter-spacing: 3px; }
+
+/* ================= CHUNG CHO CÁC SECTION ================= */
+section { padding: 100px 0; }
+.section-title {
+    text-align: center; font-family: var(--font-title); font-size: 3rem;
+    color: var(--primary-color); margin-bottom: 60px; font-style: italic;
+}
+
+/* ================= STORY TIMELINE ================= */
+.timeline {
+    display: flex; flex-direction: column; gap: 60px;
+}
+.timeline-item {
+    display: flex; align-items: center; gap: 40px;
+}
+.timeline-item:nth-child(even) { flex-direction: row-reverse; }
+
+.timeline-img {
+    flex: 1; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.timeline-img img {
+    width: 100%; height: 400px; object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.timeline-img:hover img { transform: scale(1.05); }
+
+.timeline-content { flex: 1; padding: 20px; }
+.timeline-content h3 { font-family: var(--font-title); font-size: 2rem; margin-bottom: 10px; color: var(--primary-color); }
+.timeline-content .date { display: inline-block; font-weight: 500; margin-bottom: 20px; color: #888; letter-spacing: 2px; }
+.timeline-content p { line-height: 1.8; color: #555; }
+
+/* ================= GALLERY GRID ================= */
+.gallery-section { background-color: #fff; }
+.gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+.gallery-item {
+    position: relative; overflow: hidden; border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.gallery-item img {
+    width: 100%; height: 350px; object-fit: cover;
+    display: block; transition: transform 0.6s ease;
+}
+.gallery-item:hover img { transform: scale(1.1); }
+
+/* ================= FOOTER ================= */
+footer {
+    background-color: var(--primary-color); color: var(--text-light);
+    text-align: center; padding: 80px 0; font-family: var(--font-title);
+}
+footer h2 { font-size: 2.5rem; font-style: italic; margin-bottom: 15px; }
+
+/* ================= HIỆU ỨNG LƯỚT TỚI (SCROLL REVEAL) ================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Thêm độ trễ (delay) cho gallery để ảnh hiện lên lần lượt */
+.gallery-item.reveal:nth-child(1) { transition-delay: 0.1s; }
+.gallery-item.reveal:nth-child(2) { transition-delay: 0.2s; }
+.gallery-item.reveal:nth-child(3) { transition-delay: 0.3s; }
+.gallery-item.reveal:nth-child(4) { transition-delay: 0.4s; }
+.gallery-item.reveal:nth-child(5) { transition-delay: 0.5s; }
+.gallery-item.reveal:nth-child(6) { transition-delay: 0.6s; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3.5rem; }
+    .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; }
+    .timeline-img img { height: 300px; }
+}

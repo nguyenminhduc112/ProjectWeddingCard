@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Wedding - Câu Chuyện Tình Yêu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="intro-screen">
+        <h1 class="intro-text">Save The Date</h1>
+        <div class="heart-loader"></div>
+    </div>
+
+    <main id="main-content">
+        <section class="hero">
+            <div class="hero-content reveal">
+                <h2>Chú Rể & Cô Dâu</h2>
+                <h1>Nam & Nữ</h1>
+                <p>28 . 10 . 2026</p>
+            </div>
+        </section>
+
+        <section class="timer-section reveal">
+            <h3>Hành Trình Tình Yêu</h3>
+            <p>Chúng mình đã đi cùng nhau...</p>
+            <div class="counter-container">
+                <div class="time-box">
+                    <span id="years">00</span>
+                    <p>Năm</p>
+                </div>
+                <div class="time-box">
+                    <span id="months">00</span>
+                    <p>Tháng</p>
+                </div>
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <p>Ngày</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <h3 class="reveal">Câu Chuyện Của Chúng Mình</h3>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-img">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Lần đầu gặp gỡ">
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Lần Đầu Gặp Gỡ</h4>
+                        <p>Một ngày mùa thu mộng mơ, ánh mắt vô tình chạm nhau và thế giới như dừng lại.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-img">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="Lời cầu hôn">
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Lời Cầu Hôn</h4>
+                        <p>Dưới ánh nến lung linh, một câu hỏi được đặt ra và một cái gật đầu hạnh phúc.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <h3 class="reveal">Khoảnh Khắc Ngọt Ngào</h3>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" alt="Ảnh 1" class="reveal">
+                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" alt="Ảnh 2" class="reveal">
+                <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?auto=format&fit=crop&w=500&q=80" alt="Ảnh 3" class="reveal">
+            </div>
+        </section>
+
+        <section class="wishes-section reveal">
+            <h3>Gửi Lời Chúc Tốt Đẹp Nhất</h3>
+            <form id="wish-form">
+                <input type="text" id="guest-name" placeholder="Tên của bạn..." required>
+                <textarea id="guest-wish" rows="5" placeholder="Lời chúc dành cho cô dâu chú rể..." required></textarea>
+                <button type="submit">Gửi Lời Chúc</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

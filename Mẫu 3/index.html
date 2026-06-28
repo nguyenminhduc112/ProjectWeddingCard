@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới | Nam & Nữ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="intro-content">
+            <h1 class="intro-names">Nam & Nữ</h1>
+            <p>Save The Date</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="hero-text reveal">
+            <h2>Chúng tôi sắp cưới!</h2>
+            <h1>Nam & Nữ</h1>
+            <p>Ngày 20 tháng 10 năm 2026</p>
+        </div>
+    </header>
+
+    <section class="story">
+        <h2 class="section-title reveal">Câu chuyện của chúng tôi</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-img">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600" alt="Lần đầu gặp gỡ">
+                </div>
+                <div class="timeline-content">
+                    <h3>Lần đầu gặp gỡ</h3>
+                    <p class="date">14/02/2020</p>
+                    <p>Một chiều mưa rào, ánh mắt vô tình chạm nhau tại quán cà phê nhỏ. Kể từ giây phút đó, chúng tôi biết mình đã tìm thấy một nửa của đời mình.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item reverse reveal">
+                <div class="timeline-img">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600" alt="Lời cầu hôn">
+                </div>
+                <div class="timeline-content">
+                    <h3>Lời cầu hôn</h3>
+                    <p class="date">24/12/2025</p>
+                    <p>Dưới ánh đèn lung linh của đêm Giáng sinh, một chiếc nhẫn được trao đi và một lời đồng ý được thốt lên trong niềm hạnh phúc vỡ òa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <h2 class="section-title reveal">Khoảnh khắc ngọt ngào</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=500" alt="Wedding 1"></div>
+            <div class="gallery-item reveal" style="transition-delay: 0.2s;"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=500" alt="Wedding 2"></div>
+            <div class="gallery-item reveal" style="transition-delay: 0.4s;"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?q=80&w=500" alt="Wedding 3"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=500" alt="Wedding 4"></div>
+            <div class="gallery-item reveal" style="transition-delay: 0.2s;"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=500" alt="Wedding 5"></div>
+            <div class="gallery-item reveal" style="transition-delay: 0.4s;"><img src="https://images.unsplash.com/photo-1543854589-dc0a28fbfa2b?q=80&w=500" alt="Wedding 6"></div>
+        </div>
+    </section>
+
+    <section class="wishes">
+        <div class="wishes-container reveal">
+            <h2 class="section-title">Gửi lời chúc đến chúng tôi</h2>
+            <form id="wish-form">
+                <input type="text" id="name" placeholder="Tên của bạn" required>
+                <textarea id="message" rows="5" placeholder="Viết lời chúc ngọt ngào nhất..." required></textarea>
+                <button type="submit" class="btn">Gửi Lời Chúc</button>
+            </form>
+            <div id="thank-you-msg" class="hidden">Cảm ơn lời chúc tuyệt vời của bạn! ❤️</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Nam & Nữ. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

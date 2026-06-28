@@ -1,0 +1,112 @@
+/* Khởi tạo biến màu và font */
+:root {
+    --primary: #c59d5f; /* Màu vàng đồng lãng mạn */
+    --bg-light: #faf8f5;
+    --text-dark: #333;
+    --text-muted: #666;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* === HIỆU ỨNG MỞ MÀN === */
+#intro-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: var(--bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease-in-out, visibility 1s;
+}
+
+.intro-content { text-align: center; }
+.intro-names { font-family: var(--font-heading); font-size: 4rem; color: var(--primary); margin-bottom: 10px; opacity: 0; animation: fadeInScale 2s forwards; }
+.intro-content p { font-size: 1.2rem; letter-spacing: 3px; opacity: 0; animation: fadeInScale 2s 0.5s forwards; }
+
+.loader {
+    width: 40px; height: 40px;
+    border: 3px solid transparent; border-top-color: var(--primary);
+    border-radius: 50%;
+    margin: 30px auto 0;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes fadeInScale {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* === LỚP CƠ SỞ CHO HIỆU ỨNG LƯỚT (SCROLL REVEAL) === */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === HERO SECTION === */
+.hero {
+    height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1920') center/cover;
+    color: white;
+}
+.hero h1 { font-family: var(--font-heading); font-size: 5rem; margin: 20px 0; font-style: italic; }
+.hero h2 { font-size: 1.5rem; font-weight: 300; letter-spacing: 2px; }
+
+/* === BỐ CỤC CHUNG === */
+section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+.section-title { font-family: var(--font-heading); text-align: center; font-size: 3rem; color: var(--primary); margin-bottom: 60px; }
+
+/* === CÂU CHUYỆN TÌNH YÊU (TIMELINE) === */
+.timeline { display: flex; flex-direction: column; gap: 50px; }
+.timeline-item { display: flex; align-items: center; gap: 40px; }
+.timeline-item.reverse { flex-direction: row-reverse; }
+.timeline-img { flex: 1; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.timeline-img img { width: 100%; height: auto; display: block; transition: transform 0.5s; }
+.timeline-img:hover img { transform: scale(1.05); }
+.timeline-content { flex: 1; }
+.timeline-content h3 { font-family: var(--font-heading); font-size: 2rem; color: var(--primary); }
+.date { color: var(--text-muted); font-style: italic; margin-bottom: 15px; }
+
+/* === THƯ VIỆN ẢNH (CSS GRID) === */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+.gallery-item { border-radius: 8px; overflow: hidden; cursor: pointer; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1/1; transition: 0.4s; }
+.gallery-item:hover img { transform: scale(1.1) rotate(2deg); filter: brightness(0.8); }
+
+/* === FORM GỬI LỜI CHÚC === */
+.wishes { background-color: #fff; border-radius: 20px; padding: 60px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); text-align: center; }
+form { display: flex; flex-direction: column; gap: 20px; max-width: 600px; margin: 0 auto; }
+input, textarea { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-family: var(--font-body); font-size: 1rem; background: var(--bg-light); transition: border 0.3s; }
+input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+.btn { background: var(--primary); color: white; padding: 15px 30px; border: none; border-radius: 30px; font-size: 1.1rem; cursor: pointer; transition: 0.3s; font-family: var(--font-body); }
+.btn:hover { background: #a88147; transform: translateY(-3px); }
+.hidden { display: none; margin-top: 20px; color: #28a745; font-weight: bold; font-size: 1.2rem; }
+
+footer { text-align: center; padding: 30px; background: #fff; color: var(--text-muted); }
+
+/* Responsive cơ bản */
+@media(max-width: 768px) {
+    .timeline-item, .timeline-item.reverse { flex-direction: column; }
+    .hero h1 { font-size: 3.5rem; }
+}

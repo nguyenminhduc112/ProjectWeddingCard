@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh Quân & Thu Hà - Wedding Invitation</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <audio id="bg-music" loop src="../images/Hơn Cả Yêu - Đức Phúc.mp3"></audio>
+    <button id="music-toggle" class="music-btn hidden" aria-label="Toggle Music">
+        <i class="fas fa-compact-disc"></i>
+    </button>
+
+    <div id="envelope-screen" class="envelope-screen">
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">
+                <div class="flap top-flap"></div>
+                <div class="flap left-flap"></div>
+                <div class="flap right-flap"></div>
+                <div class="flap bottom-flap"></div>
+
+                <div class="letter">
+                    <div class="letter-inner">
+                        <p class="letter-subtitle">Save The Date</p>
+                        <h2 class="letter-title">Minh Quân<br><span>&</span><br>Thu Hà</h2>
+                        <p class="letter-date">24 . 05 . 2026</p>
+                    </div>
+                </div>
+
+                <button class="wax-seal" id="open-btn">Mở Thiệp</button>
+            </div>
+            <p class="envelope-hint">Chạm vào con dấu để mở thiệp</p>
+        </div>
+    </div>
+
+    <main id="main-content" class="hidden">
+
+        <section class="section formal-invite">
+            <div class="container text-center">
+                <p class="sub-heading">Trân trọng kính mời đến dự tiệc cưới của</p>
+                <h1 class="main-names">Minh Quân & Thu Hà</h1>
+                <p class="invite-desc">Sự hiện diện của quý vị là niềm vinh hạnh lớn nhất cho gia đình chúng tôi.</p>
+
+                <div class="parents-layout">
+                    <div class="family-block">
+                        <h3>Nhà Trai</h3>
+                        <p>Ông: Nguyễn Văn A</p>
+                        <p>Bà: Lê Thị B</p>
+                    </div>
+                    <div class="family-divider"></div>
+                    <div class="family-block">
+                        <h3>Nhà Gái</h3>
+                        <p>Ông: Trần Văn C</p>
+                        <p>Bà: Phạm Thị D</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section couple-avatar-section text-center">
+            <div class="container">
+                <div class="couple-avatars-wrap reveal">
+                    <div class="avatar-box">
+                        <div class="avatar-frame">
+                            <img src="../images/Cặp Đôi 2.6.jpeg" alt="Chú rể Minh Quân">
+                        </div>
+                        <h4>Minh Quân</h4>
+                    </div>
+
+                    <div class="heart-center">
+                        <i class="fas fa-heart"></i>
+                    </div>
+
+                    <div class="avatar-box">
+                        <div class="avatar-frame">
+                            <img src="../images/Cặp Đôi 2.7.jpeg" alt="Cô dâu Thu Hà">
+                        </div>
+                        <h4>Thu Hà</h4>
+                    </div>
+                </div>
+                <h2 class="couple-title reveal">Khoảnh Khắc Hạnh Phúc</h2>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container text-center">
+                <div class="love-days-counter reveal">
+                    <p>Chúng mình đã đồng hành cùng nhau</p>
+                    <div class="heart-pulse"><i class="fas fa-heart"></i></div>
+                    <div class="days-count" id="love-days-count">0</div>
+                    <p>Ngày</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section countdown-section">
+            <div class="container text-center">
+                <h2 class="section-title">Ngày Chung Đôi</h2>
+                <div class="countdown-grid" id="countdown">
+                    <div class="time-card"><span id="days">00</span>
+                        <p>Ngày</p>
+                    </div>
+                    <div class="time-card"><span id="hours">00</span>
+                        <p>Giờ</p>
+                    </div>
+                    <div class="time-card"><span id="minutes">00</span>
+                        <p>Phút</p>
+                    </div>
+                    <div class="time-card"><span id="seconds">00</span>
+                        <p>Giây</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="section timeline-section">
+            <div class="container">
+                <h2 class="section-title text-center">Lịch Trình Sự Kiện</h2>
+                <div class="timeline-wrapper">
+                    <div class="timeline-item reveal">
+                        <div class="timeline-time">17:00</div>
+                        <div class="timeline-content">
+                            <h3>Đón Khách</h3>
+                            <p>Đón khách quý và chụp ảnh lưu niệm cùng hai bên gia đình tại sảnh tiệc.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-time">18:00</div>
+                        <div class="timeline-content">
+                            <h3>Cử Hành Hôn Lễ</h3>
+                            <p>Nghi thức cưới chính thức trên sân khấu trước sự chứng kiến của quan viên hai họ.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-time">18:30</div>
+                        <div class="timeline-content">
+                            <h3>Nhập Tiệc</h3>
+                            <p>Khai tiệc, thưởng thức thực đơn đặc biệt và chương trình giao lưu âm nhạc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section gallery-section">
+            <div class="container text-center">
+                <h2 class="section-title">Album Kỷ Niệm</h2>
+                <div class="gallery-grid">
+                    <img src="../images/Cặp Đôi 2.1.jpeg" alt="Wedding 1">
+                    <img src="../images/Cặp Đôi 2.2.jpeg" class="reveal" alt="Wedding 2">
+                    <img src="../images/Cặp Đôi 2.3.jpeg" class="reveal" alt="Wedding 3">
+                    <img src="../images/Cặp Đôi 2.4.jpeg" class="reveal" alt="Wedding 4">
+                    <img src="../images/Cặp Đôi 2.5.jpeg" class="reveal" alt="Wedding 4">
+                    <img src="../images/Cặp Đôi 2.8.jpeg" class="reveal" alt="Wedding 4">
+                    <img src="../images/Cặp Đôi 2.9.jpeg" class="reveal" alt="Wedding 4">
+                    <img src="../images/Cặp Đôi 2.10.jpeg" class="reveal" alt="Wedding 4">
+                </div>
+            </div>
+        </section>
+
+        <section class="section interaction-section">
+            <div class="container">
+                <h2 class="section-title text-center">Gửi Lời Yêu Thương</h2>
+
+                <div class="interaction-layout">
+                    <div class="form-container reveal">
+                        <form id="wish-form">
+                            <div class="input-row">
+                                <input type="text" id="wish-name" placeholder="Tên của bạn *" required>
+                                <select id="wish-relation">
+                                    <option value="Bạn bè">Bạn bè</option>
+                                    <option value="Đồng nghiệp">Đồng nghiệp</option>
+                                    <option value="Họ hàng">Họ hàng</option>
+                                </select>
+                            </div>
+                            <textarea id="wish-message" rows="4" placeholder="Nhập lời chúc của bạn... *"
+                                required></textarea>
+                            <button type="submit" class="btn-primary">Gửi Lời Chúc <i
+                                    class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+
+                    <div class="wall-container reveal">
+                        <div class="wishes-scroll-area" id="wishes-wall">
+                            <div class="wish-card">
+                                <div class="wish-header">
+                                    <strong>Hội Bạn Thân</strong> <span class="badge">Bạn bè</span>
+                                </div>
+                                <p>Chúc hai bạn trăm năm hạnh phúc, rạng rỡ như ngày hôm nay nhé! 🎉</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gift-trigger text-center reveal">
+                    <p class="gift-text">Nếu bạn muốn gửi tặng một món quà nhỏ cho ngày vui của chúng mình...</p>
+                    <button class="btn-gift" id="open-gift-modal">
+                        <i class="fas fa-gift"></i> Hộp Mừng Cưới
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="wedding-footer text-center">
+            <div class="footer-wrap">
+                <div class="footer-heart"><i class="fas fa-heart"></i></div>
+                <h2>THANK YOU</h2>
+                <p class="footer-credit">Được thực hiện bởi @minhquan & @thuha</p>
+            </div>
+        </footer>
+    </main>
+
+    <div id="gift-modal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-btn" id="close-gift-modal">&times;</button>
+            <h2 class="modal-title">Gửi Quà Chúc Phúc</h2>
+
+            <div class="tab-header">
+                <button class="tab-btn active" data-target="groom-tab">Mừng Nhà Trai</button>
+                <button class="tab-btn" data-target="bride-tab">Mừng Nhà Gái</button>
+            </div>
+
+            <div class="tab-body">
+                <div class="tab-content active" id="groom-tab">
+                    <div class="bank-card">
+                        <div class="bank-name">Vietcombank</div>
+                        <h3>Nguyễn Minh Quân</h3>
+                        <div class="stk-box">
+                            <span id="stk-groom">1234567890</span>
+                            <button class="copy-btn" onclick="copySTK('stk-groom', this)"><i class="far fa-copy"></i>
+                                Copy</button>
+                        </div>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=VCB:1234567890"
+                            alt="QR Nhà Trai" class="qr-img">
+                    </div>
+                </div>
+
+                <div class="tab-content" id="bride-tab">
+                    <div class="bank-card">
+                        <div class="bank-name" style="background:#e01e26;">Techcombank</div>
+                        <h3>Trần Thu Hà</h3>
+                        <div class="stk-box">
+                            <span id="stk-bride">0987654321</span>
+                            <button class="copy-btn" onclick="copySTK('stk-bride', this)"><i class="far fa-copy"></i>
+                                Copy</button>
+                        </div>
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TCB:0987654321"
+                            alt="QR Nhà Gái" class="qr-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

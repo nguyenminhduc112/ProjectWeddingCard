@@ -1,0 +1,480 @@
+:root {
+    --bg-color: #f7f9f6; /* Màu nền be nhạt/xanh nhạt */
+    --primary-color: #557054; /* Xanh mộc/xanh lá */
+    --accent-color: #d4af37; /* Vàng đồng */
+    --text-color: #333333;
+    --font-script: 'Alex Brush', cursive;
+    --font-serif: 'Lora', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-serif);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* === NÚT PHÁT NHẠC === */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    z-index: 999;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.fa-spin-paused { animation-play-state: paused; }
+
+/* === MÀN HÌNH COVER === */
+.cover-section {
+    position: fixed; inset: 0;
+    background: linear-gradient(rgba(247, 249, 246, 0.8), rgba(247, 249, 246, 0.9)), 
+                url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1920&fit=crop') center/cover;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+    transition: transform 1.2s ease-in-out, opacity 1s ease;
+}
+.cover-section.slide-up {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+.cover-content {
+    text-align: center;
+    border: 2px solid var(--primary-color);
+    padding: 50px 30px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    width: 90%; max-width: 400px;
+}
+.floral-top { font-size: 3rem; color: var(--primary-color); margin-bottom: 10px; }
+.names-main {
+    font-family: var(--font-script);
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    line-height: 1; margin: 20px 0;
+}
+.btn-primary {
+    background: var(--primary-color); color: #fff;
+    border: none; padding: 12px 30px;
+    font-family: var(--font-serif); font-size: 1.1rem;
+    border-radius: 25px; cursor: pointer;
+    transition: 0.3s;
+}
+.date-main{
+    margin-bottom: 10px;
+}
+.btn-primary:hover { background: #3c523b; }
+
+/* === BỐ CỤC MAIN WEBSITE === */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.section-title {
+    font-family: var(--font-script);
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* Hiệu ứng xuất hiện khi cuộn trang */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Đếm ngược */
+.countdown-container {
+    display: flex; justify-content: center; gap: 15px; margin-top: 20px;
+}
+.time-box {
+    background: #fff; padding: 15px; width: 70px;
+    border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border: 1px solid rgba(85, 112, 84, 0.2);
+}
+.time-box span { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); }
+
+/* Cô dâu Chú rể */
+.couple-container {
+    display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 30px;
+}
+.person img {
+    width: 180px; height: 180px; border-radius: 50%;
+    object-fit: cover; border: 4px solid #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 15px;
+}
+.heart-icon { font-size: 2rem; color: var(--accent-color); }
+
+/* Sự kiện cưới */
+.event-cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.card {
+    background: #fff; padding: 30px 20px; width: 100%; max-width: 350px;
+    border-radius: 10px; border-top: 4px solid var(--primary-color);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.card-icon { font-size: 2rem; color: var(--accent-color); margin-bottom: 15px; }
+.btn-outline {
+    background: transparent; color: var(--primary-color);
+    border: 1px solid var(--primary-color); padding: 8px 20px;
+    border-radius: 20px; cursor: pointer; margin-top: 15px; transition: 0.3s;
+}
+.btn-outline:hover { background: var(--primary-color); color: #fff; }
+
+/* Album (Grid) */
+.gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px; margin-top: 30px;
+}
+.gallery-grid img {
+    width: 100%; height: 250px; object-fit: cover;
+    border-radius: 8px; transition: transform 0.3s;
+}
+.gallery-grid img:hover { transform: scale(1.03); }
+
+/* Footer */
+footer {
+    background: var(--primary-color); color: #fff; padding: 50px 20px;
+    text-align: center; font-family: var(--font-script); font-size: 2.5rem;
+}
+
+/* === MODAL (Popup QR Code) === */
+.modal {
+    display: none; position: fixed; z-index: 2000; inset: 0;
+    background: rgba(0,0,0,0.6); align-items: center; justify-content: center;
+}
+.modal.show { display: flex; }
+.modal-content {
+    background: #fff; padding: 30px; border-radius: 10px;
+    width: 90%; max-width: 500px; text-align: center; position: relative;
+}
+.close-modal {
+    position: absolute; top: 10px; right: 15px;
+    font-size: 24px; cursor: pointer; color: #888;
+}
+.qr-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+.qr-box img { width: 150px; margin-top: 10px; border: 1px solid #ddd; padding: 5px; }
+/* ================= THẨM MỸ TÍNH NĂNG MỚI ================= */
+.wishes-section {
+    background-color: #f2f5f1; /* Nền xanh mint nhẹ tạo cảm giác dễ chịu */
+    border-top: 1px dashed rgba(85, 112, 84, 0.3);
+    border-bottom: 1px dashed rgba(85, 112, 84, 0.3);
+}
+.decor-leaf { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 5px; }
+.subtitle { font-style: italic; color: #666; margin-bottom: 40px; font-size: 0.95rem; }
+
+.wishes-container {
+    display: flex; gap: 40px; max-width: 900px; margin: 0 auto; text-align: left;
+}
+
+/* Form tinh tế với Floating Labels */
+.wish-form {
+    flex: 1; background: #fff; padding: 30px; border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(85, 112, 84, 0.08);
+}
+.input-group {
+    position: relative; margin-bottom: 25px;
+}
+.input-group input, .input-group select, .input-group textarea {
+    width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;
+    font-family: inherit; font-size: 0.95rem; outline: none; background: transparent;
+    transition: 0.3s;
+}
+.input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+    border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(85, 112, 84, 0.1);
+}
+.input-group label {
+    position: absolute; left: 12px; top: 12px; color: #aaa; pointer-events: none;
+    transition: 0.3s ease all; font-size: 0.95rem; background: #fff; padding: 0 4px;
+}
+/* Xử lý hiệu ứng nổi lên khi gõ chữ */
+.input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label, .input-group textarea:not(:placeholder-shown) ~ label,
+.input-group select:focus ~ label {
+    top: -10px; left: 10px; font-size: 0.8rem; color: var(--primary-color); font-weight: bold;
+}
+
+/* Bức tường lời chúc cuộn mượt */
+.wishes-wall-wrapper {
+    flex: 1; max-height: 420px; overflow-y: auto; padding-right: 10px;
+}
+/* Tùy chỉnh thanh cuộn thanh mảnh */
+.wishes-wall-wrapper::-webkit-scrollbar { width: 6px; }
+.wishes-wall-wrapper::-webkit-scrollbar-thumb { background: rgba(85, 112, 84, 0.2); border-radius: 10px; }
+
+.wishes-wall { display: flex; flex-direction: column; gap: 15px; }
+.wish-card {
+    background: #fff; padding: 20px; border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02); border-left: 4px solid var(--primary-color);
+    position: relative;
+}
+.wish-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.wish-author { font-weight: 600; color: var(--primary-color); }
+.wish-tag { font-size: 0.75rem; background: #eef3ee; color: var(--primary-color); padding: 2px 8px; border-radius: 20px; }
+.wish-text { font-size: 0.95rem; color: #444; line-height: 1.5; }
+.wish-time { font-size: 0.75rem; color: #aaa; display: block; text-align: right; margin-top: 5px; }
+
+/* Hiệu ứng mượt khi thêm lời chúc mới */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeInUp 0.5s ease forwards; }
+
+/* Vùng kích hoạt Hộp quà */
+.gift-trigger-zone { margin-top: 5px; padding-top: 30px; border-top: 1px dashed rgba(0,0,0,0.06); }
+.gift-hint { font-style: italic; font-size: 0.95rem; color: #555; margin-bottom: 15px; }
+
+/* Nút quà đập nhịp tim thu hút sự chú ý tinh tế */
+.btn-gold-pulse {
+    background: linear-gradient(135deg, var(--primary-color), #6b8a6a); color: white;
+    border: none; padding: 15px 40px; font-family: var(--font-serif); font-size: 1.1rem;
+    border-radius: 30px; cursor: pointer; box-shadow: 0 6px 20px rgba(85,112,84,0.3);
+    transition: 0.3s; animation: pulseHeart 2s infinite;
+}
+@keyframes pulseHeart {
+    0% { transform: scale(1); box-shadow: 0 6px 20px rgba(85,112,84,0.3); }
+    50% { transform: scale(1.04); box-shadow: 0 6px 25px rgba(85,112,84,0.5); }
+    100% { transform: scale(1); box-shadow: 0 6px 20px rgba(85,112,84,0.3); }
+}
+
+/* ================= NÂNG CẤP PREMIUM MODAL HỘP HỶ ================= */
+.premium-box {
+    max-width: 480px !important; border-radius: 20px !important; padding: 40px 24px 30px 24px !important;
+    background: #fff url('https://www.transparenttextures.com/patterns/cream-paper.png') !important;
+}
+.modal-header-decor { text-align: center; margin-bottom: 25px; }
+.icon-heart-envelope { font-size: 2.5rem; display: block; margin-bottom: 5px; }
+.premium-modal-title { font-family: var(--font-script); font-size: 2.8rem; color: var(--primary-color); }
+.premium-modal-subtitle { font-size: 0.85rem; color: #777; font-style: italic; margin-top: 5px; line-height: 1.4; }
+
+/* Thanh Tab chuyển nhà trai nhà gái */
+.tab-buttons {
+    display: flex; background: #eef2ed; padding: 4px; border-radius: 30px; margin-bottom: 25px;
+}
+.tab-btn {
+    flex: 1; border: none; background: transparent; padding: 10px 15px;
+    font-family: var(--font-serif); font-size: 0.85rem; font-weight: 600;
+    color: #666; border-radius: 25px; cursor: pointer; transition: 0.3s;
+}
+.tab-btn.active {
+    background: var(--primary-color); color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Thẻ nội dung QR cao cấp */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.qr-premium-card {
+    background: #fafbfa; border: 1px solid rgba(85,112,84,0.15); border-radius: 16px;
+    padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.bank-info { width: 100%; text-align: center; }
+.bank-badge {
+    display: inline-block; background: #005a9c; color: white; padding: 3px 12px;
+    border-radius: 20px; font-size: 0.75rem; font-weight: bold; margin-bottom: 8px;
+}
+.bank-badge.bg-bride { background: #e01e26; } /* Màu đỏ Techcombank */
+
+.bank-info h3 { font-size: 1.15rem; color: #333; margin-bottom: 10px; }
+
+/* Vùng số tài khoản + Copy */
+.account-number-zone {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #fff; border: 1px solid #e1e8e1; padding: 6px 14px; border-radius: 8px;
+    width: fit-content; margin: 0 auto;
+}
+.acc-num { font-family: monospace; font-size: 1.1rem; font-weight: bold; color: var(--primary-color); }
+.btn-copy {
+    background: none; border: none; color: var(--accent-color); cursor: pointer;
+    font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 4px;
+    padding: 2px 6px; border-radius: 4px; transition: 0.2s;
+}
+.btn-copy:hover { background: #fffdf5; color: #b08f2e; }
+
+/* Khung ảnh QR */
+.qr-image-wrapper {
+    position: relative; padding: 10px; background: white; border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+.qr-image-wrapper img { width: 160px; height: 160px; display: block; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .wishes-container { flex-direction: column; gap: 30px; }
+    .wishes-wall-wrapper { max-height: 300px; }
+}
+/* ================= LÁ THIỆP CHÍNH (FORMAL INVITATION) ================= */
+.formal-invite-section {
+    padding: 60px 20px 20px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.invitation-card-premium {
+    position: relative;
+    background: #ffffff;
+    max-width: 650px;
+    width: 100%;
+    padding: 60px 40px;
+    border-radius: 4px;
+    box-shadow: 0 15px 40px rgba(85, 112, 84, 0.1);
+    /* Tạo viền đôi cổ điển cho thiệp */
+    border: 1px solid rgba(85, 112, 84, 0.2);
+    outline: 1px solid rgba(85, 112, 84, 0.6);
+    outline-offset: -10px;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Họa tiết hoa lá ở góc thiệp */
+.floral-corner {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.85;
+}
+.top-left {
+    top: -10px;
+    left: -10px;
+    /* Dùng cành hoa xanh Boho */
+    background-image: url('https://images.unsplash.com/photo-1543336609-b68498f3ce56?w=200&fit=crop&q=80');
+    /* Mẹo CSS: Dùng mask-image hoặc ảnh PNG hoa thật để tách nền, ở đây tôi dùng gradient giả lập nếu ảnh là JPG */
+    border-radius: 50%;
+    transform: rotate(45deg);
+    mix-blend-mode: multiply; /* Giúp hòa trộn nền trắng tốt hơn */
+}
+.bottom-right {
+    bottom: -10px;
+    right: -10px;
+    background-image: url('https://images.unsplash.com/photo-1543336609-b68498f3ce56?w=200&fit=crop&q=80');
+    border-radius: 50%;
+    transform: rotate(-135deg);
+    mix-blend-mode: multiply;
+}
+
+/* Tiêu đề Lời mời */
+.invite-title {
+    font-family: var(--font-script);
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    line-height: 1;
+}
+.invite-subtitle {
+    font-size: 1rem;
+    color: #666;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+/* Khu vực tên phụ huynh */
+.parents-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    position: relative;
+    padding: 0 20px;
+}
+/* Đường gạch dọc chia đôi 2 nhà */
+.parents-section::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    height: 80%;
+    width: 1px;
+    background-color: rgba(85, 112, 84, 0.3);
+}
+.family-box {
+    width: 45%;
+}
+.family-role {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+.parent-name {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Tên Cô Dâu Chú Rể */
+.couple-names-invite {
+    margin: 40px 0;
+}
+.groom-name, .bride-name {
+    font-family: var(--font-script);
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    display: inline-block;
+    margin: 0 10px;
+}
+.heart-divider {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    vertical-align: middle;
+    animation: pulseHeart 2s infinite;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Lời chốt */
+.invite-text {
+    font-style: italic;
+    color: #555;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+.signature-line {
+    width: 60px;
+    height: 2px;
+    background-color: var(--primary-color);
+    margin: 0 auto;
+}
+
+/* Responsive cho điện thoại */
+@media (max-width: 600px) {
+    .invitation-card-premium {
+        padding: 40px 20px;
+    }
+    .invite-title { font-size: 2.8rem; }
+    .groom-name, .bride-name { font-size: 2.8rem; display: block; }
+    .heart-divider { display: block; margin: 10px 0; }
+    
+    .parents-section {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .parents-section::after {
+        display: none; /* Ẩn gạch dọc trên mobile */
+    }
+    .family-box { width: 100%; }
+}
